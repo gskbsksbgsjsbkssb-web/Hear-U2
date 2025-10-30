@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 移动端核心配置：禁止缩放，自适应屏幕宽度 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no"> <!-- 禁止数字自动转为电话链接 -->
+  <title>我的移动端网站</title>
+  <style>
+    /* 基础样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #000;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* 全屏图片容器 */
+    .fullscreen-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .fullscreen-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 隐藏状态 */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 注册页图片 -->
+  <div class="fullscreen-image" id="registerPage">
+    <img src="注册页.png" alt="注册页">
+  </div>
+
+  <!-- 验证码页图片 -->
+  <div class="fullscreen-image hidden" id="captchaPage">
+    <img src="验证码页.png" alt="验证码页">
+  </div>
+
+  <!-- 冷启动页图片 -->
+  <div class="fullscreen-image hidden" id="coldStartPage">
+    <img src="冷启动.png" alt="冷启动">
+  </div>
+
+  <!-- 首页图片 -->
+  <div class="fullscreen-image hidden" id="homePage">
+    <img src="首页.png" alt="首页">
+  </div>
+
+  <!-- 医疗服务页图片 -->
+  <div class="fullscreen-image hidden" id="medicalServicePage">
+    <img src="医疗服务.png" alt="医疗服务">
+  </div>
+
+  <!-- 我的页图片 -->
+  <div class="fullscreen-image hidden" id="myPage">
+    <img src="我的页.png" alt="我的页">
+  </div>
+
+  <!-- 首页2图片 -->
+  <div class="fullscreen-image hidden" id="homePage2">
+    <img src="首页2.png" alt="首页2">
+  </div>
+
+  <!-- 医院信息页图片 -->
+  <div class="fullscreen-image hidden" id="hospitalInfoPage">
+    <img src="医院信息.png" alt="医院信息">
+  </div>
+
+  <!-- 首页3图片 -->
+  <div class="fullscreen-image hidden" id="homePage3">
+    <img src="首页3.png" alt="首页3">
+  </div>
+
+  <!-- 科室了解页图片 -->
+  <div class="fullscreen-image hidden" id="departmentPage">
+    <img src="科室了解.png" alt="科室了解">
+  </div>
+
+  <!-- 首页4图片 -->
+  <div class="fullscreen-image hidden" id="homePage4">
+    <img src="首页4.png" alt="首页4">
+  </div>
+
+  <!-- 病情检索页图片 -->
+  <div class="fullscreen-image hidden" id="diseaseSearchPage">
+    <img src="病情检索.png" alt="病情检索">
+  </div>
+
+  <!-- 首页5图片 -->
+  <div class="fullscreen-image hidden" id="homePage5">
+    <img src="首页5.png" alt="首页5">
+  </div>
+
+  <!-- 医疗咨询页图片 -->
+  <div class="fullscreen-image hidden" id="medicalConsultationPage">
+    <img src="医疗咨询.png" alt="医疗咨询">
+  </div>
+
+  <!-- 首页6图片 -->
+  <div class="fullscreen-image hidden" id="homePage6">
+    <img src="首页6.png" alt="首页6">
+  </div>
+
+  <!-- 医疗服务2页图片 -->
+  <div class="fullscreen-image hidden" id="medicalServicePage2">
+    <img src="医疗服务2.png" alt="医疗服务2">
+  </div>
+
+  <!-- 挂号页图片 -->
+  <div class="fullscreen-image hidden" id="registerPage2">
+    <img src="挂号.png" alt="挂号">
+  </div>
+
+  <!-- 问诊页图片 -->
+  <div class="fullscreen-image hidden" id="inquiryPage">
+    <img src="问诊.png" alt="问诊">
+  </div>
+
+  <!-- 检查页图片 -->
+  <div class="fullscreen-image hidden" id="checkPage">
+    <img src="检查.png" alt="检查">
+  </div>
+
+  <!-- 复诊页图片 -->
+  <div class="fullscreen-image hidden" id="followUpPage">
+    <img src="复诊.png" alt="复诊">
+  </div>
+
+  <!-- 取药页图片 -->
+  <div class="fullscreen-image hidden" id="medicinePage">
+    <img src="取药.png" alt="取药">
+  </div>
+
+  <!-- 医疗服务3页图片 -->
+  <div class="fullscreen-image hidden" id="medicalServicePage3">
+    <img src="医疗服务3.png" alt="医疗服务3">
+  </div>
+
+  <!-- 我的页2图片 -->
+  <div class="fullscreen-image hidden" id="myPageTwo">
+    <img src="我的页 2.png" alt="我的页 2">
+  </div>
+
+  <!-- 我的页3图片 -->
+  <div class="fullscreen-image hidden" id="myPageThree">
+    <img src="我的页-3.png" alt="我的页-3">
+  </div>
+
+  <!-- 我的页4图片 -->
+  <div class="fullscreen-image hidden" id="myPageFour">
+    <img src="我的页-4.png" alt="我的页-4">
+  </div>
+
+  <!-- 我的页1图片 -->
+  <div class="fullscreen-image hidden" id="myPageOne">
+    <img src="我的页-1.png" alt="我的页-1">
+  </div>
+
+  <!-- 我的页2图片 -->
+  <div class="fullscreen-image hidden" id="myPageTwoNew">
+    <img src="我的页-2.png" alt="我的页-2">
+  </div>
+
+  <!-- 历史医生图片 -->
+  <div class="fullscreen-image hidden" id="historyDoctorPage">
+    <img src="历史医生.png" alt="历史医生">
+  </div>
+
+  <!-- 病史页图片 -->
+  <div class="fullscreen-image hidden" id="medicalHistoryPage">
+    <img src="病史页.png" alt="病史页">
+  </div>
+
+  <script>
+    // 注册页点击事件
+    document.getElementById('registerPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('captchaPage').classList.remove('hidden');
+    });
+
+    // 验证码页点击事件
+    document.getElementById('captchaPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('coldStartPage').classList.remove('hidden');
+    });
+
+    // 冷启动页点击事件
+    document.getElementById('coldStartPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage').classList.remove('hidden');
+    });
+
+    // 首页点击事件
+    document.getElementById('homePage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicalServicePage').classList.remove('hidden');
+    });
+
+    // 医疗服务页点击事件
+    document.getElementById('medicalServicePage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPage').classList.remove('hidden');
+    });
+
+    // 我的页点击事件
+    document.getElementById('myPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage2').classList.remove('hidden');
+    });
+
+    // 首页2点击事件
+    document.getElementById('homePage2').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('hospitalInfoPage').classList.remove('hidden');
+    });
+
+    // 医院信息页点击事件
+    document.getElementById('hospitalInfoPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage3').classList.remove('hidden');
+    });
+
+    // 首页3点击事件
+    document.getElementById('homePage3').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('departmentPage').classList.remove('hidden');
+    });
+
+    // 科室了解页点击事件
+    document.getElementById('departmentPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage4').classList.remove('hidden');
+    });
+
+    // 首页4点击事件
+    document.getElementById('homePage4').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('diseaseSearchPage').classList.remove('hidden');
+    });
+
+    // 病情检索页点击事件
+    document.getElementById('diseaseSearchPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage5').classList.remove('hidden');
+    });
+
+    // 首页5点击事件
+    document.getElementById('homePage5').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicalConsultationPage').classList.remove('hidden');
+    });
+
+    // 医疗咨询页点击事件
+    document.getElementById('medicalConsultationPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('homePage6').classList.remove('hidden');
+    });
+
+    // 首页6点击事件
+    document.getElementById('homePage6').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicalServicePage2').classList.remove('hidden');
+    });
+
+    // 医疗服务2页点击事件
+    document.getElementById('medicalServicePage2').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('registerPage2').classList.remove('hidden');
+    });
+
+    // 挂号页点击事件
+    document.getElementById('registerPage2').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('inquiryPage').classList.remove('hidden');
+    });
+
+    // 问诊页点击事件
+    document.getElementById('inquiryPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('checkPage').classList.remove('hidden');
+    });
+
+    // 检查页点击事件
+    document.getElementById('checkPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('followUpPage').classList.remove('hidden');
+    });
+
+    // 复诊页点击事件
+    document.getElementById('followUpPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicinePage').classList.remove('hidden');
+    });
+
+    // 取药页点击事件
+    document.getElementById('medicinePage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicalServicePage3').classList.remove('hidden');
+    });
+
+    // 医疗服务3页点击事件
+    document.getElementById('medicalServicePage3').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPageTwo').classList.remove('hidden');
+    });
+
+    // 我的页2点击事件
+    document.getElementById('myPageTwo').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPageThree').classList.remove('hidden');
+    });
+
+    // 我的页3点击事件
+    document.getElementById('myPageThree').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPageFour').classList.remove('hidden');
+    });
+
+    // 我的页4点击事件
+    document.getElementById('myPageFour').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPageOne').classList.remove('hidden');
+    });
+
+    // 我的页1点击事件
+    document.getElementById('myPageOne').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('myPageTwoNew').classList.remove('hidden');
+    });
+
+    // 我的页2点击事件
+    document.getElementById('myPageTwoNew').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('historyDoctorPage').classList.remove('hidden');
+    });
+
+    // 历史医生点击事件
+    document.getElementById('historyDoctorPage').addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('medicalHistoryPage').classList.remove('hidden');
+    });
+
+    // 病史页点击事件
+    document.getElementById('medicalHistoryPage').addEventListener('click', function() {
+      // 可以在这里添加其他逻辑
+      alert('病史页被点击');
+    });
+  </script>
+</body>
+</html>
